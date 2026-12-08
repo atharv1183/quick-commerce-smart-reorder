@@ -1,0 +1,51 @@
+{
+  "_readme": "Reach is computed from YOUR data (metrics.json / survey_summary.json) via reach_from: the product of the listed values, expressed as % of active users per quarter. Impact, confidence and effort are judgement calls: the values below are starting suggestions. Change them, write your reasoning, then set reviewed_by_me to true.",
+  "reviewed_by_me": false,
+  "features": [
+    {
+      "name": "Smart Reorder (one-tap usual cart)",
+      "reach_from": ["metrics:repeat.share_orders_majority_reorder"],
+      "reach_note": "Share of repeat orders where most items are reorders = orders the feature can serve.",
+      "impact": 2,
+      "impact_note": "Removes the cart-rebuild step for the most frequent order type.",
+      "confidence": 0.8,
+      "confidence_note": "Back-test precision/recall on Instacart + survey interest; not yet tested on Indian q-commerce users.",
+      "effort_person_months": 3,
+      "effort_note": "Rule-based v1 (no ML), home-screen card, editable cart, stock check."
+    },
+    {
+      "name": "Abandoned-cart reminder with saved cart",
+      "reach_from": ["survey:abandon.abandon_rate"],
+      "reach_note": "Users who left a cart in the last 30 days (survey).",
+      "impact": 0.5,
+      "impact_note": "Most reasons cited (fees, price comparison) are not fixed by a reminder.",
+      "confidence": 0.5,
+      "confidence_note": "Common pattern; push fatigue risk.",
+      "effort_person_months": 1,
+      "effort_note": "Push + persisted cart."
+    },
+    {
+      "name": "Upfront fee transparency (fees shown on home and cart)",
+      "reach_from": ["survey:abandon.abandon_rate"],
+      "reach_note": "Users who left a cart; impact depends on how many cite fees.",
+      "impact": 1,
+      "impact_note": "Revise after seeing the share of abandoners citing fees.",
+      "confidence": 0.5,
+      "confidence_note": "Could lower conversion if fees become more visible.",
+      "effort_person_months": 1.5,
+      "effort_note": "Pricing service + UI on 3 screens."
+    }
+  ],
+  "impact_model": {
+    "_readme": "Projection for the PRD/CV. Both assumptions are YOURS; leave null to skip the projection. Example: 0.2 adoption = 20% of eligible orders use Smart Reorder; 0.05 lift = those users order 5% more often.",
+    "adoption_assumption": null,
+    "frequency_lift_assumption": null
+  },
+  "ab_test": {
+    "_readme": "Baseline comes from metrics.json. alpha/power are standard conventions; mde_relative is the smallest lift worth detecting (your choice).",
+    "baseline_from": "metrics:frequency.share_repeat_orders_within_7d",
+    "mde_relative": 0.05,
+    "alpha": 0.05,
+    "power": 0.8
+  }
+}

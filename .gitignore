@@ -1,0 +1,6 @@
+data/instacart/
+data/fixture/
+survey/fixture/
+survey/responses.csv
+.tmp/
+__pycache__/
