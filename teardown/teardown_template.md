@@ -13,7 +13,35 @@
 |---|------|----------------------------------|
 | T1 | Fresh install → reach a browsable home with your address set | Onboarding friction |
 | T2 | Build this cart from scratch: milk 500 ml, bread, eggs 6, a bag of chips, one detergent | Search + cart effort for a "usual" basket |
-| T3 | Next day: rebuild the *same* cart via whatever reorder path the app offers, then go to the pay screen (**stop before paying**) | Reorder flow, the core gap |
+| T3 | (Needs an account with at least one past order. If you have none in an app, record what the reorder entry point shows and say so.) Next day: rebuild the *same* cart via whatever reorder path the app offers, then go to the pay screen (**stop before paying**) | Reorder flow, the core gap |
+
+## How to measure (do this exactly the same way in both apps)
+
+**Before recording**
+- Android: Settings → Developer options → turn on **Show taps** (Settings → About phone → tap Build number 7 times to
+  unlock Developer options). Every tap now shows as a white dot in the recording. iPhone has no tap dots, so say "tap"
+  out loud with the mic on.
+- Same phone, same Wi-Fi, same address, same day, ideally within the same hour. Log out / clear cart first.
+- T1 needs a fresh install. To avoid using your main account, use a family member's number with their OK, or skip T1
+  in the app where you already have an account and say so.
+
+**Rules for counting** (write them in your teardown so anyone could repeat it)
+- A **tap** = any touch that changes the screen or state: buttons, search box, keyboard "search", +/− on an item,
+  dismissing a popup, picking a permission. **Typing letters doesn't count.** Record the search terms instead. Scrolls
+  don't count as taps, but note long scrolls.
+- **Start** the clock on the first tap of the task. **Stop** when the end state first appears (home loaded, cart has all
+  5 items, pay screen visible).
+- **Count from the recording, not live.** Play at 0.5× speed, note the timestamp of start and end, and count tap dots.
+  Do it twice. If the two counts differ, count a third time and use the median.
+- Repeat each task **twice per app** (T2 on two different days, for example) and report both runs or the average.
+  Never report a single best run.
+- Record anything that broke the flow: popups, upsells, out-of-stock, wrong first search result.
+
+**Turn measurements into gaps**
+A gap = *observation + number + why it hurts + link to other evidence.* For example (structure only, fill in your numbers):
+> "Rebuilding a 5-item usual cart in App A took __ taps / __ s vs __ taps / __ s for a first-time build. The 'buy again'
+> list is __ taps deep and adds items one by one. This matches the __% of survey respondents who say most of their order
+> is repeat items (Q10)."
 
 ## Measurements
 

@@ -100,7 +100,18 @@ def main() -> None:
     texts["auto_themes"] = texts.answer.apply(
         lambda t: ";".join(k for k, rx in THEMES.items() if re.search(rx, t, re.I)) or "uncoded")
     texts["your_theme_after_review"] = ""
-    texts.to_csv(args.out_dir / "survey_open_text.csv", index=False)
+    ot_path = args.out_dir / "survey_open_text.csv"
+    reviewed_counts, n_changed = None, None
+    prev = pd.read_csv(ot_path, dtype=str).fillna("") if ot_path.exists() else None
+    if prev is not None and (prev.get("your_theme_after_review", pd.Series(dtype=str)).str.strip() != "").any():
+        # Never overwrite hand-coding: keep the reviewed file and count YOUR themes.
+        texts = prev
+        rev = prev[prev.your_theme_after_review.str.strip() != ""]
+        reviewed_counts = rev.your_theme_after_review.str.split(r"[;,]").explode().str.strip().value_counts().to_dict()
+        n_changed = int((rev.your_theme_after_review.str.strip() != rev.auto_themes.str.strip()).sum())
+        print(f"Kept your hand-coded {ot_path.name}: {len(rev)} of {len(prev)} answers reviewed, {n_changed} auto tags changed.")
+    else:
+        texts.to_csv(ot_path, index=False)
     theme_counts = texts.auto_themes.str.split(";").explode().value_counts().to_dict()
 
     summary = {
@@ -126,7 +137,8 @@ def main() -> None:
             "mean_1_to_5": round(float(q12.mean()), 2) if q12.notna().any() else None,
             "top2box_rate": share(q12 >= 4),
         },
-        "open_text": {"n_answers": len(texts), "auto_theme_counts": theme_counts},
+        "open_text": {"n_answers": len(texts), "auto_theme_counts": theme_counts,
+                      "reviewed_theme_counts": reviewed_counts, "n_auto_tags_changed": n_changed},
         "per_question": per_q,
     }
     (args.out_dir / "survey_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

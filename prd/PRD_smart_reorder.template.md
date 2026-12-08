@@ -69,7 +69,27 @@ Reach = % of active users per quarter, computed from the data; impact, confidenc
 ## 9. Projected impact
 {{prd:projection_md}}
 
-## 10. Risks & open questions
+## 10. Applying this to Pronto: "Rebook my usual"
+Pronto sells house help in minutes, not groceries. Its website (read Dec 2026; check in the app) lists Instant, Scheduled and
+Recurring bookings, says recurring visits "auto-assign" the best available Pro, and doesn't say you can pick or rebook the same Pro.
+The equivalent of Smart Reorder is **a one-tap "Rebook my usual" card: same tasks, same duration, usual slot, and "same Pro if
+available" as a preference**, for customers who book repeatedly but haven't committed to a recurring plan. It also works as a
+stepping stone into Recurring.
+
+| Grocery insight | Carries over? | Why / what to measure at Pronto |
+|---|---|---|
+| Most repeat baskets are mostly reorders | Likely, needs Pronto data | Task bundles (e.g. sweeping + utensils) probably repeat. Measure the share of bookings matching the user's previous task set. |
+| Users rebuild the usual first (cart position) | Partly | Booking has fewer steps than a 10-item cart, so the effort saved per booking is smaller. Trust in the person matters more than effort. |
+| Usual-basket back-test | Method carries, numbers don't | Re-run as "predict next booking = last task set + duration". Precision means "booked the same thing". |
+| Early lapse risk | Method carries | Lapse after the 2nd booking. Same query on booking history. |
+| Basket size / AOV guardrail | Becomes hours per booking | Rebooking must not shrink duration. |
+| Survey abandonment reasons (fees, stock) | Mostly no | Stock-outs don't exist. The equivalents are helper availability, ETA and trust. Needs a new survey. |
+| Same item = same quality | **Doesn't carry** | The same Pro is not guaranteed. The unknown is whether customers want the same person, and whether Pronto can supply them. That's the biggest open question. |
+
+**Changed metrics:** north star = bookings per active household per week. Guardrails = Pro acceptance rate and
+time-to-assign (a "same Pro" preference must not slow instant bookings), cancellations, and ratings.
+
+## 11. Risks & open questions
 - Bad suggestions erode trust → start with a conservative threshold and track removals.
 - Smaller baskets if users stop browsing → AOV guardrail; "you might also need" row below the usual cart.
 - Cold start for new users → feature hidden until 3 orders.

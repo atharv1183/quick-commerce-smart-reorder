@@ -76,6 +76,9 @@ def main() -> None:
                     help="min times a product was ordered to appear in top items (default 1000, or 5 for fixtures)")
     ap.add_argument("--threshold", type=float, default=0.4,
                     help="'usual basket' rule: item bought in >= this share of past orders")
+    ap.add_argument("--memory-limit", default="6GB",
+                    help="DuckDB RAM cap; past it, work spills to disk in .tmp/. Lower to 3GB on an 8 GB laptop.")
+    ap.add_argument("--threads", type=int, default=None, help="fewer threads = less RAM (try 2 if you hit out-of-memory)")
     args = ap.parse_args()
 
     data_dir: Path = args.data_dir.resolve()
@@ -90,8 +93,12 @@ def main() -> None:
     out: Path = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
 
-    con = duckdb.connect()  # in-memory; spills to .tmp/ if RAM runs short
+    con = duckdb.connect()  # in-memory tables; spills to .tmp/ past the memory limit
     con.execute("SET preserve_insertion_order = false")
+    con.execute(f"SET memory_limit = '{args.memory_limit}'")
+    con.execute(f"SET temp_directory = '{(ROOT / '.tmp').as_posix()}'")
+    if args.threads:
+        con.execute(f"SET threads = {args.threads}")
     t0 = time.time()
     print(f"Loading CSVs from {data_dir} ...")
     load(con, data_dir)
