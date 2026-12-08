@@ -44,6 +44,7 @@ def main() -> None:
     cp = pd.read_csv(RES / "07_cart_position.csv")
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.plot(cp.cart_position, cp.reorder_rate, color=ACCENT, marker="o", markersize=3)
+    ax.set_ylim(0, 1)  # zero baseline: don't exaggerate the slope
     style(ax, "Reorder rate by add-to-cart position", "Add-to-cart position (25 = 25+)", "Reorder rate")
     pct_axis(ax)
     fig.text(0.01, 0.01, src, fontsize=7, color=MUTED)
@@ -52,8 +53,9 @@ def main() -> None:
 
     lp = pd.read_csv(RES / "06b_lapse_by_order_number.csv")
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.bar(lp.order_number_bucket, lp.lapse_rate_30d_plus, color=ACCENT)
-    style(ax, "Share of orders placed after a 30+ day gap", "Order number (20 = 20+)", "Lapse rate")
+    labels = [f"{int(n)}+" if n == lp.order_number_bucket.max() else str(int(n)) for n in lp.order_number_bucket]
+    ax.bar(labels, lp.lapse_rate_30d_plus, color=ACCENT)
+    style(ax, "Share of orders placed after a 30+ day gap", "Order number", "Lapse rate")
     pct_axis(ax)
     fig.text(0.01, 0.01, src, fontsize=7, color=MUTED)
     fig.tight_layout()

@@ -1,0 +1,2 @@
+threshold,users_evaluated,share_users_with_suggestion,suggested_items,next_basket_items,hits,precision,recall
+0.4,131209,0.9026514949431822,676999,1384617,272436,0.40241713798690987,0.19675910378104558

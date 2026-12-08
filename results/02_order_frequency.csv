@@ -1,0 +1,2 @@
+avg_orders_per_user,median_orders_per_user,avg_days_between_orders,median_days_between_orders,share_repeat_orders_within_7d,share_repeat_orders_after_30d_plus
+16.590367054784224,10.0,11.114836226863012,7.0,0.5039180384674485,0.11487946339421079

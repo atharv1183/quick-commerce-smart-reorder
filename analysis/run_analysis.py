@@ -106,9 +106,9 @@ def main() -> None:
 
     metrics: dict = {
         "_meta": {
-            "source": "FIXTURE (synthetic, for testing only)" if is_fixture else "Instacart Market Basket Analysis (Kaggle)",
+            "source": "FIXTURE (synthetic, for testing only)" if is_fixture else "Instacart Market Basket Analysis 2017 (Kaggle community copy: psparks/instacart-market-basket-analysis)",
             "is_fixture": is_fixture,
-            "data_dir": str(data_dir),
+            "data_dir": data_dir.relative_to(ROOT).as_posix() if data_dir.is_relative_to(ROOT) else data_dir.name,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "params": {"min_orders": min_orders, "threshold": args.threshold},
         }

@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "source": "Instacart Market Basket Analysis 2017 (Kaggle community copy: psparks/instacart-market-basket-analysis)",
+    "is_fixture": false,
+    "data_dir": "data/instacart",
+    "generated_at": "2026-12-08T07:57:31+00:00",
+    "params": {
+      "min_orders": 1000,
+      "threshold": 0.4
+    }
+  },
+  "dataset": {
+    "users": 206209,
+    "orders": 3421083,
+    "orders_with_items": 3346083,
+    "order_lines": 33819106,
+    "products": 49688,
+    "products_ordered": 49685
+  },
+  "frequency": {
+    "avg_orders_per_user": 16.590367,
+    "median_orders_per_user": 10,
+    "avg_days_between_orders": 11.114836,
+    "median_days_between_orders": 7,
+    "share_repeat_orders_within_7d": 0.503918,
+    "share_repeat_orders_after_30d_plus": 0.114879
+  },
+  "repeat": {
+    "orders_considered": 3139874,
+    "line_reorder_rate": 0.628693,
+    "share_orders_any_reorder": 0.939199,
+    "share_orders_majority_reorder": 0.70822,
+    "share_orders_all_reorder": 0.229056
+  },
+  "basket": {
+    "orders": 3346083,
+    "avg_items_per_order": 10.107073,
+    "median_items_per_order": 8,
+    "p90_items_per_order": 20
+  },
+  "backtest": {
+    "threshold": 0.4,
+    "users_evaluated": 131209,
+    "share_users_with_suggestion": 0.902651,
+    "suggested_items": 676999,
+    "next_basket_items": 1384617,
+    "hits": 272436,
+    "precision": 0.402417,
+    "recall": 0.196759
+  },
+  "cart_position": {
+    "reorder_rate_positions_1_5": 0.699085,
+    "reorder_rate_positions_6_plus": 0.573689
+  },
+  "dropoff": {
+    "highest_lapse_order_number": 4,
+    "highest_lapse_rate": 0.237075,
+    "lapse_rate_order_2": 0.231993,
+    "lapse_rate_order_20_plus": 0.019675
+  }
+}
